@@ -1,5 +1,9 @@
+ORGANIZATION_NAME = "Nordic Enterprise Solutions AB"
+TOOL_VERSION = "1.1.0"
+
 # Simulated accounts for the security audit
 users = [
+# 
     {
         "username": "anna.andersson",
         "role": "user",
@@ -78,6 +82,8 @@ high_findings = 0
 medium_findings = 0
 
 print("\nACCOUNT SECURITY AUDIT")
+print(f"Organization: {ORGANIZATION_NAME}")
+print(f"Version: {TOOL_VERSION}")
 
 for user in users:
     print(f"\nUsername: {user['username']}")
@@ -140,3 +146,8 @@ print(f"Critical findings: {critical_findings}")
 print(f"High findings: {high_findings}")
 print(f"Medium findings: {medium_findings}")
 print(f"Total security findings: {total_findings}")
+if total_findings > 0:
+    print("\nRecommendation: Manual review required.")
+else:
+    print("\nNo security deviations found in enabled accounts.")
+    

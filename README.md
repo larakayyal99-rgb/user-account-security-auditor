@@ -137,3 +137,11 @@ I checked the program by changing simulated values and comparing the results wit
 - Validate missing fields and incorrect data types.
 - Export the audit report to a file.
 - Add automated tests for the rules and counters.
+<<<<<<< HEAD
+=======
+## Version 1.1.0
+
+- Added the organization name and tool version to the report.
+- Added a manual review recommendation when security findings exist.
+- Added a message when no security deviations are found in enabled accounts.
+>>>>>>> dc3c682 (Add organization information and audit recommendations)
