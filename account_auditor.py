@@ -1,3 +1,4 @@
+# Simulated accounts for the security audit
 users = [
     {
         "username": "anna.andersson",
@@ -65,16 +66,18 @@ users = [
     }
 ]
 
-print("\nACCOUNT SECURITY AUDIT")
+# Account counters
 enabled_accounts = 0
 disabled_accounts = 0
 compliant_accounts = 0
 accounts_with_findings = 0
+
+# Finding counters
 critical_findings = 0
 high_findings = 0
 medium_findings = 0
 
-
+print("\nACCOUNT SECURITY AUDIT")
 
 for user in users:
     print(f"\nUsername: {user['username']}")
@@ -88,6 +91,7 @@ for user in users:
         enabled_accounts += 1
         findings = []
 
+        # Check MFA and assign severity based on role
         if not user["mfa_enabled"]:
             if user["role"] == "admin":
                 findings.append("CRITICAL: Admin without MFA")
@@ -95,39 +99,44 @@ for user in users:
             else:
                 findings.append("HIGH: User without MFA")
                 high_findings += 1
-          
 
+        # Check administrator inactivity
         if user["role"] == "admin" and user["days_since_login"] >= 30:
             findings.append("HIGH: Inactive admin account")
             high_findings += 1
 
+        # Check general account inactivity
         if user["days_since_login"] >= 90:
             findings.append("MEDIUM: Inactive for 90 days or more")
             medium_findings += 1
 
+        # Check failed login attempts
         if user["failed_logins"] >= 5:
             findings.append("MEDIUM: Too many failed logins")
             medium_findings += 1
 
+        # Display the result for this enabled account
         if len(findings) == 0:
             compliant_accounts += 1
             print("COMPLIANT: No policy violations found")
         else:
             accounts_with_findings += 1
+
             for finding in findings:
                 print(f"- {finding}")
 
-
     print("-------------------------")
-    print("\nAUDIT SUMMARY")
+
+# Display the audit summary
+total_findings = critical_findings + high_findings + medium_findings
+
+print("\nAUDIT SUMMARY")
 print(f"Total accounts: {len(users)}")
 print(f"Enabled accounts: {enabled_accounts}")
 print(f"Disabled accounts: {disabled_accounts}")
 print(f"Compliant enabled accounts: {compliant_accounts}")
 print(f"Enabled accounts with findings: {accounts_with_findings}")
-
 print(f"Critical findings: {critical_findings}")
 print(f"High findings: {high_findings}")
 print(f"Medium findings: {medium_findings}")
-total_findings = critical_findings + high_findings + medium_findings
 print(f"Total security findings: {total_findings}")
