@@ -122,7 +122,6 @@ During development, I corrected indentation errors, added counters and combined 
 
 I checked the program by changing simulated values and comparing the results with the expected output. This included checking boundary values and making sure disabled accounts were excluded from the security checks.
 
-AI also helped draft this README. The project gave me practice in reading, modifying and verifying Python code used for security automation.
 
 ## Limitations
 
